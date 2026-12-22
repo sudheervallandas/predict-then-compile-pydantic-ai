@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "predict-then-compile-pydantic-ai"
+version = "0.1.0"
+description = "A Pydantic AI capability that checks every tool call against a predict-then-compile YAML policy."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Sudheer Kumar Vallandas", email = "vallandassudheer@gmail.com" },
+]
+keywords = [
+    "pydantic-ai",
+    "pydantic ai capability",
+    "guardrails",
+    "policy-as-code",
+    "AI agents",
+    "tool calls",
+    "predict-then-compile",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "predict-then-compile>=2.3.0",
+    "pydantic-ai-slim>=2.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "build",
+    "twine",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/sudheervallandas/predict-then-compile-pydantic-ai"
+Repository = "https://github.com/sudheervallandas/predict-then-compile-pydantic-ai"
+Issues = "https://github.com/sudheervallandas/predict-then-compile-pydantic-ai/issues"
+"predict-then-compile" = "https://github.com/sudheervallandas/predict-then-compile"
+
+[project.entry-points."pydantic_ai.capabilities"]
+PredictThenCompile = "predict_then_compile_pydantic_ai:PredictThenCompile"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+predict_then_compile_pydantic_ai = ["py.typed", "policies/*.yaml"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# The fail-closed paths catch every exception on purpose: any error while
+# checking a call must deny it.
+ignore = ["BLE001"]
