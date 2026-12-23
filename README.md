@@ -10,12 +10,6 @@ predict-then-compile splits a guardrail into two steps. First, something turns t
 pip install predict-then-compile-pydantic-ai
 ```
 
-Until the package is on PyPI, install it from GitHub:
-
-```bash
-pip install "predict-then-compile-pydantic-ai @ git+https://github.com/sudheervallandas/predict-then-compile-pydantic-ai"
-```
-
 ## Quickstart
 
 ```python
